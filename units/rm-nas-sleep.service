@@ -1,0 +1,19 @@
+[Unit]
+Description=rm-nas: make pending xochitl changes visible while the device sleeps
+Documentation=file:/home/root/rm-nas-import/sleephook.sh
+# systemd-sleep on this firmware only reads /usr/lib/systemd/system-sleep, and
+# the rootfs is read-only, so the hook is wired in as a unit instead: both
+# systemd-suspend.service and systemd-suspend-then-hibernate.service require
+# sleep.target and run after it, so anything ordered Before=sleep.target runs
+# while the device is still awake, with the sleep screen already up.
+Before=sleep.target
+DefaultDependencies=no
+StopWhenUnneeded=yes
+
+[Service]
+Type=oneshot
+ExecStart=/home/root/rm-nas-import/sleephook.sh before sleep.target
+TimeoutStartSec=120
+
+[Install]
+WantedBy=sleep.target

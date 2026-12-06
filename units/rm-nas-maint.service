@@ -1,0 +1,8 @@
+[Unit]
+Description=reMarkable NAS sync upkeep: two-way deletions
+After=xochitl.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/root/rm-nas-import/deletes.sh
+TimeoutStartSec=3600

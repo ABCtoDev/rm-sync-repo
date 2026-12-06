@@ -1,0 +1,11 @@
+[Unit]
+Description=Sample the NAS connection every couple of minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=2min
+AccuracySec=1min
+WakeSystem=no
+
+[Install]
+WantedBy=timers.target

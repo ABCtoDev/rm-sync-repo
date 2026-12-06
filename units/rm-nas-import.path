@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch the top level of the NAS sync folder
+
+[Path]
+PathModified=/home/root/shared-reMarkable
+Unit=rm-nas-import.service
+
+[Install]
+WantedBy=multi-user.target

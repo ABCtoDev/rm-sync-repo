@@ -1,0 +1,8 @@
+[Unit]
+Description=Import new NAS-synced documents into the reMarkable library
+After=xochitl.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/root/rm-nas-import/rmnas.sh import
+TimeoutStartSec=1800

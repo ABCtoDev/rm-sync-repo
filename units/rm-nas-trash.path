@@ -1,0 +1,8 @@
+[Unit]
+Description=Watch the reMarkable document store for trashes and deletions
+
+[Path]
+PathModified=/home/root/.local/share/remarkable/xochitl
+
+[Install]
+WantedBy=paths.target

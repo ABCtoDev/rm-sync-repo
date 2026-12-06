@@ -1,0 +1,7 @@
+[Unit]
+Description=reMarkable: log where this tablet is and whether it reaches the NAS
+
+[Service]
+Type=oneshot
+ExecStart=/home/root/rm-nas-import/netlog.sh
+TimeoutStartSec=120

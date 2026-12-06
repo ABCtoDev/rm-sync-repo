@@ -1,0 +1,8 @@
+[Unit]
+Description=reMarkable: write handwriting back into the synced PDFs
+After=xochitl.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/root/rm-nas-import/export.sh
+TimeoutStartSec=1800

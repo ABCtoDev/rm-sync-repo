@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the reMarkable NAS sync upkeep regularly
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=20min
+AccuracySec=2min
+WakeSystem=no
+
+[Install]
+WantedBy=timers.target

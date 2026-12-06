@@ -1,0 +1,11 @@
+[Unit]
+Description=Look for documents that were closed and export their handwriting
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=1min
+AccuracySec=30s
+WakeSystem=no
+
+[Install]
+WantedBy=timers.target

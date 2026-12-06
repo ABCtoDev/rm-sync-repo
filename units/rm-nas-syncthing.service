@@ -1,0 +1,19 @@
+[Unit]
+Description=rm-nas: Syncthing, the transport between the tablet and the NAS
+Documentation=https://docs.syncthing.net/
+After=network.target
+
+[Service]
+Type=simple
+# No "Default Folder" in ~/Sync on first start; install.sh creates the one
+# folder this project uses.
+Environment=STNODEFAULTFOLDER=1
+ExecStart=/home/root/.local/bin/syncthing serve --home=/home/root/.config/syncthing --no-browser --no-upgrade --gui-address=https://127.0.0.1:8384
+Restart=on-failure
+RestartSec=10
+SuccessExitStatus=3 4
+RestartForceExitStatus=3 4
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

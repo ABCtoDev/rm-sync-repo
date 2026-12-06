@@ -1,0 +1,8 @@
+[Unit]
+Description=reMarkable: react to a document being trashed, restored or deleted
+After=xochitl.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/root/rm-nas-import/trashwatch.sh
+TimeoutStartSec=1800
