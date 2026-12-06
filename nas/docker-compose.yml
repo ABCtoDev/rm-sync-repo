@@ -1,0 +1,26 @@
+# The whole NAS side: one Syncthing container.
+#
+#   1. Change /path/to/reMarkable below to the folder the tablet should mirror.
+#      It may be empty or may already hold PDFs and EPUBs; those go to the tablet.
+#   2. Set PUID/PGID to the owner of that folder (`id <user>` over SSH).
+#   3. docker compose up -d
+#   4. Open http://<nas-address>:8384, set a GUI user and password at once,
+#      then pair with the tablet (see README.md in this directory).
+#
+# Host networking is what Syncthing's own image documentation recommends:
+# with bridge networking the container cannot announce its LAN address, and
+# the tablet would fall back to a relay.
+services:
+  syncthing:
+    image: syncthing/syncthing:2.1.7
+    container_name: syncthing-remarkable
+    hostname: nas-syncthing
+    network_mode: host
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - STGUIADDRESS=0.0.0.0:8384   # reachable from your PC; set a password
+    volumes:
+      - ./syncthing:/var/syncthing                # config and database
+      - /path/to/reMarkable:/var/syncthing/reMarkable
+    restart: unless-stopped
