@@ -1,0 +1,35 @@
+# Runtime logs and state. These live on the tablet under BASE and never
+# belong in the repository.
+*.log
+*.log.trim
+*.tar
+*.tar.gz
+*.tgz
+uuid-map.tsv
+imported.list
+exported.tsv
+trashed.tsv
+nas-deleted.tsv
+trash-snapshot
+needs-review.txt
+last-event
+last-event-filter
+last-export
+last-delpass
+reload-needed
+reload-noted
+exp-nolistener
+*-lock/
+tmp/
+
+# NAS-side Syncthing state created by docker compose
+nas/syncthing/
+
+# Local tooling
+.omc/
+.claude/
+.DS_Store
+Thumbs.db
+
+# Syncthing tarball fetched by remote-install.sh
+vendor/
