@@ -1,0 +1,6 @@
+# The Syncthing release install.sh puts on the tablet. Sourced by install.sh
+# and remote-install.sh. To move to a newer release, change all three lines;
+# the checksum comes from that release's sha256sum.txt.asc on GitHub.
+ST_VERSION=v2.1.7
+ST_ASSET=syncthing-linux-arm64-v2.1.7.tar.gz
+ST_SHA256=48e456690cd2b97e7d26b02b5ac35f62a3b36172267b144cfeaf02c993ab955c
