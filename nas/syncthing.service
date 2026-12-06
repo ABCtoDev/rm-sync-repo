@@ -1,0 +1,27 @@
+# Syncthing for the NAS side, from the plain release tarball.
+# See "Option C" in nas/README.md.
+#
+#   1. Replace YOUR_USER with the user that owns the reMarkable folder.
+#   2. sudo cp syncthing.service /etc/systemd/system/
+#      sudo systemctl daemon-reload
+#      sudo systemctl enable --now syncthing
+#
+# The UI is on 127.0.0.1:8384 of the NAS only; reach it with
+#   ssh -L 8384:127.0.0.1:8384 YOUR_USER@<nas-address>
+[Unit]
+Description=Syncthing (reMarkable folder)
+Documentation=https://docs.syncthing.net/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=YOUR_USER
+Environment=STNODEFAULTFOLDER=1
+ExecStart=/usr/local/bin/syncthing serve --no-browser --no-upgrade --gui-address=127.0.0.1:8384
+Restart=on-failure
+RestartSec=10
+SuccessExitStatus=3 4
+RestartForceExitStatus=3 4
+
+[Install]
+WantedBy=multi-user.target
